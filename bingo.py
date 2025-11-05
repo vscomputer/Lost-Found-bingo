@@ -8,7 +8,7 @@ spacing = 56
 standardsize = 412
 used = []
 textcolor = (52, 68, 52)
-lightcolor = (157,205,156)
+lightcolor = "white"
 
 shortmodes = r"Resources\Modes"
 shortlogo = r"Resources\Lostfound.png"
@@ -44,22 +44,22 @@ for xloop in range(5):
             truex = spacing*(xloop+1)+standardsize*xloop
             truey = spacing*(yloop+1)+standardsize*yloop
             playarea.paste(free, (truex,truey), free)
-        
+
         else:
-            
+
             while True:
                 index = [random.randint(0,11), random.randint(0,11)]
                 if index not in used:
                     break
             used.append(index)
             for bloop in range (2):
-                
+
 
                 offsetx=0
                 offsety=0
 
                 fullpath = os.path.join(modes,lostandfound[index[bloop]])
-                
+
                 mode = Image.open(fullpath).convert("RGBA")
 
                 if bloop == 1:
@@ -74,9 +74,9 @@ for xloop in range(5):
                 truey = spacing*(yloop+1)+standardsize*yloop
 
                 playarea.paste(mode, (truex+offsetx,truey+offsety), mode)
-            
+
             draw=ImageDraw.Draw(playarea)
-            
+
             texttowrite= lostandfound[index[0]].split("-", 1)[0] + "\n\n+\n\n" + lostandfound[index[1]].split("-", 1)[0]
             smalltext=  lostandfound[index[0]].rsplit(".", 1)[0].split("-", 1)[1] + "\n\n\n\n" + lostandfound[index[1]].rsplit(".", 1)[0].split("-", 1)[1]
             squarecentrex = truex +(standardsize/2)
@@ -87,8 +87,7 @@ for xloop in range(5):
             textx = squarecentrex -(text_width/2)
             texty = squarecentrey -(text_height/2)
 
-            draw.multiline_text((textx+3, texty+3), texttowrite, fill=lightcolor, font=font, align="center")
-            draw.multiline_text((textx, texty), texttowrite, fill=textcolor, font=font, align="center")
+            draw.multiline_text((textx, texty), texttowrite, fill=textcolor, font=font, align="center", stroke_width=5, stroke_fill=lightcolor)
 
             bound = draw.textbbox((0,0), smalltext, font=smallfont, align="center")
             text_width = bound[2]-bound[0]
@@ -96,8 +95,7 @@ for xloop in range(5):
             textx = squarecentrex -(text_width/2)
             texty = squarecentrey -(text_height/2)
 
-            draw.multiline_text((textx+3, texty+3), smalltext, fill=lightcolor, font=smallfont, align="center")
-            draw.multiline_text((textx, texty), smalltext, fill=textcolor, font=smallfont, align="center")
+            draw.multiline_text((textx, texty), smalltext, fill=textcolor, font=smallfont, align="center", stroke_width=5, stroke_fill=lightcolor)
 
 lostfoundlogo = Image.open(logo).convert("RGBA")
 output = os.path.join(installpath, "output.png")
